@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Account Verifier</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-md mx-auto">
+        
+        <!-- Main Application Card -->
+        <div class="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl shadow-2xl shadow-sky-500/10 p-6 md:p-8">
+            
+            <!-- Header Section -->
+            <div class="text-center mb-8">
+                <div class="flex items-center justify-center gap-3">
+                     <!-- A simple shield icon for visual branding -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sky-400"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">MLBB Account Verifier</h1>
+                </div>
+                <p class="text-gray-400 mt-2">Enter the account details to verify the In-Game Name.</p>
+            </div>
+
+            <!-- Input Form -->
+            <form id="ign-form">
+                <div class="space-y-6">
+                    <!-- User ID Input Field -->
+                    <div>
+                        <label for="userId" class="block text-sm font-medium text-gray-300 mb-2">User ID</label>
+                        <div class="relative">
+                            <input type="text" id="userId" name="userId" class="form-input block w-full bg-gray-900/50 border-gray-700 text-white rounded-lg p-3 pl-10 transition duration-300 ease-in-out focus:border-sky-500" placeholder="Enter User ID" inputmode="numeric" pattern="\d*">
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                <!-- User icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-500"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Zone ID Input Field -->
+                    <div>
+                        <label for="zoneId" class="block text-sm font-medium text-gray-300 mb-2">Zone ID</label>
+                         <div class="relative">
+                            <input type="text" id="zoneId" name="zoneId" class="form-input block w-full bg-gray-900/50 border-gray-700 text-white rounded-lg p-3 pl-10 transition duration-300 ease-in-out focus:border-sky-500" placeholder="e.g., (2019)" inputmode="numeric" pattern="\d*">
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                <!-- Globe icon for zone -->
+                               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-500"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="mt-8">
+                    <button type="submit" id="submit-button" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 ease-in-out transform hover:scale-105 flex items-center justify-center gap-2">
+                        <!-- Search icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <span>Verify Account</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Display Area -->
+            <div id="result-container" class="mt-6 hidden">
+                 <!-- Loading Spinner -->
+                <div id="loader" class="flex justify-center items-center py-4 hidden">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-400"></div>
+                </div>
+                
+                <!-- In-Game Name and Error Messages will be injected here -->
+                <div id="result-message"></div>
+            </div>
+
+        </div>
+
+        <!-- Footer with Disclaimer -->
+        <footer class="text-center mt-6">
+            <p class="text-xs text-gray-500">
+                Disclaimer: This is a demonstration tool. It uses mock data and does not connect to live game servers. All product names, logos, and brands are property of their respective owners.
+            </p>
+        </footer>
+    </div>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
